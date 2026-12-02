@@ -6,6 +6,7 @@ Tools that bring Claude into [REAPER](https://www.reaper.fm/).
 | --- | --- | --- |
 | [Claude Panel](#claude-panel) | repository root | Chat with Claude inside REAPER, and let it act on the project |
 | [ChordGuide](#chordguide) | [`ChordGuide/`](ChordGuide) | Chord tone guides and snapping in the MIDI editor. Plain ReaScript; does not use Claude |
+| [SearchLauncher](#searchlauncher) | [`SearchLauncher/`](SearchLauncher) | Opens nvk_SEARCH with or without plug-in screenshots, depending on how it is opened. Plain ReaScript; does not use Claude |
 
 ## Claude Panel
 
@@ -195,6 +196,49 @@ display lags behind scrolling.
 
 The chord name table and the way the editor view is read come from Lil Chordbox and
 MIDI Editor Magic (MIT License, Copyright (c) 2020 iliaspoulakis).
+
+## SearchLauncher
+
+Two actions that open [nvk_SEARCH 2](https://nvk.tools/docs/search) in two different
+ways, so that one shortcut does not have to serve both:
+
+- **SearchLauncher - FX for track under mouse (with images).lua** -- FX only, with
+  Visual FX (plug-in screenshots) on. FX go to the track under the mouse; without
+  one, to the selected tracks
+- **SearchLauncher - Search everything (no images).lua** -- all result types, with
+  Visual FX off
+
+Requires nvk_SEARCH 2 (ReaPack repository `https://nvk.tools/index.xml`) and
+REAPER 7.
+
+### Install
+
+1. In ReaPack, with this repository imported (see above), install **SearchLauncher**
+2. **Actions > Show action list**: give *Search everything (no images)* the shortcut
+   you open the search with
+3. **Preferences > Mouse Modifiers**, context **Track control panel**, **double
+   click**: choose **Action list...** and pick *FX for track under mouse (with
+   images)*
+
+ReaPack puts the files in `Scripts/reaper-fellows/SearchLauncher/`.
+
+### How it works, and its limits
+
+nvk_SEARCH takes the filter from outside, but not Visual FX: that is a saved
+setting, read when its window opens. The actions therefore rewrite one line,
+`visualfx = true/false`, in `Scripts/nvk-ReaScripts/SEARCH/nvk_SEARCH_cfg` just
+before starting it. Nothing else in the file is touched, and the file is written
+only if the result still loads.
+
+- The switch applies when nvk_SEARCH **opens**. If its window is already open, or
+  **Persistent mode** is on in its preferences, the saved setting in memory wins
+- Ctrl+U inside nvk_SEARCH still switches Visual FX by hand; the next launch sets
+  it again
+- This relies on the settings file as written by nvk_SEARCH 2.2.2. If an update
+  changes it, the actions leave the file alone, say so once in the ReaScript
+  console, and open nvk_SEARCH as it is
+- A different install location can be set as `settings_path` at the top of
+  `SearchLauncher_lib.lua` (a ReaPack update overwrites that file)
 
 ## License
 
