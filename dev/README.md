@@ -30,3 +30,12 @@ logic, the settings changed by actions, and the keyboard and note area geometry 
 REAPER and js_ReaScriptAPI mocked. It does not
 cover what the real MIDI editor looks like: ruler height, CC lane heights and
 UI scaling are assumptions until checked in REAPER.
+
+## SearchLauncher
+
+    lua "$(pwd)/dev/run_searchlauncher_test.lua"
+
+Checks the one-line edit of the nvk_SEARCH settings file (other keys, line endings
+and refusal when the line is missing or ambiguous), which track counts as under the
+mouse, and what is handed to nvk_SEARCH, with REAPER mocked. It does not cover
+nvk_SEARCH itself: that it reads the setting at launch is an observation of 2.2.2.
