@@ -115,4 +115,42 @@ First release: chord tone and scale bands in the piano roll, and three actions t
       </version>
     </reapack>
   </category>
+  <category name="SearchLauncher">
+    <reapack name="SearchLauncher.lua" type="script" desc="SearchLauncher - Open nvk_SEARCH with or without plug-in screenshots">
+      <metadata>
+        <description><![CDATA[
+# SearchLauncher
+
+Two actions that open nvk_SEARCH 2 in two different ways:
+
+- FX for track under mouse (with images): FX only, Visual FX (plug-in
+  screenshots) on, adding to the track under the mouse. Meant for Mouse
+  Modifiers, Track control panel, double click
+- Search everything (no images): all result types, Visual FX off. Meant for
+  the search shortcut
+
+Plain ReaScript; it does not use Claude.
+
+nvk_SEARCH has no launch switch for Visual FX, so the actions rewrite the one
+line "visualfx" in its settings file just before starting it. This applies
+when nvk_SEARCH opens: not while its window is already open, and not with
+Persistent mode on.
+
+## Requirements
+
+- nvk_SEARCH 2 (written against 2.2.2)
+- REAPER 7
+        ]]></description>
+        <link rel="website">https://github.com/amenonegames/reaper-fellows</link>
+      </metadata>
+      <version name="0.1.0" author="amenonegames" time="2026-12-02T14:11:36Z">
+        <changelog><![CDATA[
+First release: two launch actions for nvk_SEARCH 2, FX with screenshots for the track under the mouse and everything without screenshots.
+        ]]></changelog>
+        <source main="main" file="SearchLauncher - FX for track under mouse (with images).lua">https://github.com/amenonegames/reaper-fellows/raw/29d1d0889704b8ab241b73db74573d6a4b76edac/SearchLauncher/SearchLauncher%20-%20FX%20for%20track%20under%20mouse%20%28with%20images%29.lua</source>
+        <source main="main" file="SearchLauncher - Search everything (no images).lua">https://github.com/amenonegames/reaper-fellows/raw/29d1d0889704b8ab241b73db74573d6a4b76edac/SearchLauncher/SearchLauncher%20-%20Search%20everything%20%28no%20images%29.lua</source>
+        <source file="SearchLauncher_lib.lua">https://github.com/amenonegames/reaper-fellows/raw/29d1d0889704b8ab241b73db74573d6a4b76edac/SearchLauncher/SearchLauncher_lib.lua</source>
+      </version>
+    </reapack>
+  </category>
 </index>
